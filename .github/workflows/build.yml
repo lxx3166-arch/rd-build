@@ -2,6 +2,11 @@ name: Build the flutter version of the RustDesk
 
 on:
   workflow_dispatch:
+    inputs:
+      build_ref:
+        description: 'source ref (branch/tag/sha)'
+        required: false
+        default: 'master'
   workflow_call:
     inputs:
       upload-artifact:
@@ -76,6 +81,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           persist-credentials: false
 
       - name: Install Python
@@ -117,6 +123,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Install Syft
@@ -139,6 +146,8 @@ jobs:
   generate-bridge:
     needs: [validate-update-metadata-keys]
     uses: ./.github/workflows/bridge.yml
+    with:
+      source-ref: ${{ inputs.build_ref || 'master' }}
     secrets: inherit
 
   build-RustDeskTempTopMostWindow:
@@ -205,6 +214,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
       - name: Inject private server
         shell: pwsh
@@ -634,6 +644,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Install LLVM and Clang
@@ -848,6 +859,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Install flutter
@@ -981,6 +993,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Import the codesign cert
@@ -1278,6 +1291,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           persist-credentials: false
 
       - name: Install Python
@@ -1548,6 +1562,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Check JNI natives are in ffi.FFI
@@ -1838,6 +1853,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Install flutter
@@ -2009,6 +2025,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Set Swap Space
@@ -2344,6 +2361,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Set Swap Space
@@ -2683,6 +2701,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Modify vcpkg.json for armv7
@@ -2903,6 +2922,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Download Binary
@@ -2982,6 +3002,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Download Binary
@@ -3047,6 +3068,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.build_ref || 'master' }}
           submodules: recursive
 
       - name: Prepare env
