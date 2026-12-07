@@ -4,7 +4,11 @@ name: Build flutter-rust-bridge
 
 on:
   workflow_call:
-
+    inputs:
+      source-ref:
+        type: string
+        required: false
+        default: 'master'
 env:
   CARGO_EXPAND_VERSION: "1.0.95"
   FLUTTER_RUST_BRIDGE_VERSION: "1.80.1"
@@ -40,6 +44,7 @@ jobs:
           repository: lxx3166-arch/rustdesk
           token: ${{ secrets.SRC_TOKEN }}
           fetch-depth: 0
+          ref: ${{ inputs.source-ref || 'master' }}
           submodules: recursive
 
       - name: Install prerequisites
